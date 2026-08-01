@@ -1,3 +1,4 @@
+
 function sendVerificationEmail(email) {
   return new Promise((resolve, reject) => {
     console.log("Sending verification email...");
