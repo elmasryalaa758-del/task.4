@@ -1,30 +1,25 @@
-const products = {
-  1: "Laptop",
-  2: "Phone",
-  3: "Tablet",
-};
-
-function getProduct(id) {
+function calculateShipping(weight) {
   return new Promise((resolve, reject) => {
-    if (products[id]) {
-      resolve(products[id]);
+    if (weight > 0) {
+      const cost = weight * 5;
+      resolve(`Shipping cost: ${cost}`);
     } else {
-      reject("Product not found!");
+      reject("Invalid weight");
     }
   });
 }
 
-getProduct(2)
-  .then((product) => {
-    console.log(product);
+calculateShipping(10)
+  .then((cost) => {
+    console.log(cost);
   })
   .catch((error) => {
     console.log(error);
   });
 
-getProduct(5)
-  .then((product) => {
-    console.log(product);
+calculateShipping(-2)
+  .then((cost) => {
+    console.log(cost);
   })
   .catch((error) => {
     console.log(error);
